@@ -1,0 +1,138 @@
+export const REGISTRY_ADDRESS = (process.env.NEXT_PUBLIC_REGISTRY_ADDRESS ||
+  "0x0000000000000000000000000000000000000000") as `0x${string}`;
+
+export const REGISTRY_ABI = [
+  {
+    type: "function",
+    name: "registerNode",
+    inputs: [
+      { name: "gpuModel", type: "string", internalType: "string" },
+      { name: "vramGB", type: "uint256", internalType: "uint256" },
+      { name: "ramGB", type: "uint256", internalType: "uint256" },
+      { name: "storageTB", type: "uint256", internalType: "uint256" },
+      { name: "pricePerGPUHour", type: "uint256", internalType: "uint256" },
+      { name: "pricePerCPUHour", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [{ name: "nodeId", type: "uint256", internalType: "uint256" }],
+    stateMutability: "payable",
+  },
+  {
+    type: "function",
+    name: "updatePricing",
+    inputs: [
+      { name: "nodeId", type: "uint256", internalType: "uint256" },
+      { name: "pricePerGPUHour", type: "uint256", internalType: "uint256" },
+      { name: "pricePerCPUHour", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
+    name: "setOnlineStatus",
+    inputs: [
+      { name: "nodeId", type: "uint256", internalType: "uint256" },
+      { name: "online", type: "bool", internalType: "bool" },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
+    name: "stake",
+    inputs: [{ name: "nodeId", type: "uint256", internalType: "uint256" }],
+    outputs: [],
+    stateMutability: "payable",
+  },
+  {
+    type: "function",
+    name: "unstake",
+    inputs: [
+      { name: "nodeId", type: "uint256", internalType: "uint256" },
+      { name: "amount", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [],
+    stateMutability: "nonpayable",
+  },
+  {
+    type: "function",
+    name: "getNode",
+    inputs: [{ name: "nodeId", type: "uint256", internalType: "uint256" }],
+    outputs: [
+      {
+        name: "",
+        type: "tuple",
+        internalType: "struct NodeForgeRegistry.NodeInfo",
+        components: [
+          { name: "operator", type: "address", internalType: "address" },
+          { name: "gpuModel", type: "string", internalType: "string" },
+          { name: "vramGB", type: "uint256", internalType: "uint256" },
+          { name: "ramGB", type: "uint256", internalType: "uint256" },
+          { name: "storageTB", type: "uint256", internalType: "uint256" },
+          { name: "pricePerGPUHour", type: "uint256", internalType: "uint256" },
+          { name: "pricePerCPUHour", type: "uint256", internalType: "uint256" },
+          { name: "stakedCollateral", type: "uint256", internalType: "uint256" },
+          { name: "online", type: "bool", internalType: "bool" },
+          { name: "registeredAt", type: "uint256", internalType: "uint256" },
+          { name: "jobsCompleted", type: "uint256", internalType: "uint256" },
+          { name: "jobsFailed", type: "uint256", internalType: "uint256" },
+          { name: "reputationScore", type: "uint256", internalType: "uint256" },
+        ],
+      },
+    ],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getOperatorNodes",
+    inputs: [{ name: "operator", type: "address", internalType: "address" }],
+    outputs: [{ name: "", type: "uint256[]", internalType: "uint256[]" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getOnlineNodeCount",
+    inputs: [],
+    outputs: [{ name: "count", type: "uint256", internalType: "uint256" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "totalNodes",
+    inputs: [],
+    outputs: [{ name: "", type: "uint256", internalType: "uint256" }],
+    stateMutability: "view",
+  },
+  {
+    type: "function",
+    name: "getNodesPaginated",
+    inputs: [
+      { name: "offset", type: "uint256", internalType: "uint256" },
+      { name: "limit", type: "uint256", internalType: "uint256" },
+    ],
+    outputs: [
+      {
+        name: "result",
+        type: "tuple[]",
+        internalType: "struct NodeForgeRegistry.NodeInfo[]",
+        components: [
+          { name: "operator", type: "address", internalType: "address" },
+          { name: "gpuModel", type: "string", internalType: "string" },
+          { name: "vramGB", type: "uint256", internalType: "uint256" },
+          { name: "ramGB", type: "uint256", internalType: "uint256" },
+          { name: "storageTB", type: "uint256", internalType: "uint256" },
+          { name: "pricePerGPUHour", type: "uint256", internalType: "uint256" },
+          { name: "pricePerCPUHour", type: "uint256", internalType: "uint256" },
+          { name: "stakedCollateral", type: "uint256", internalType: "uint256" },
+          { name: "online", type: "bool", internalType: "bool" },
+          { name: "registeredAt", type: "uint256", internalType: "uint256" },
+          { name: "jobsCompleted", type: "uint256", internalType: "uint256" },
+          { name: "jobsFailed", type: "uint256", internalType: "uint256" },
+          { name: "reputationScore", type: "uint256", internalType: "uint256" },
+        ],
+      },
+      { name: "total", type: "uint256", internalType: "uint256" },
+    ],
+    stateMutability: "view",
+  },
+] as const;
